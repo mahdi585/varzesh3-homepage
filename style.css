@@ -1,0 +1,52 @@
+/* ظاهر اصلی سایت و حالت‌های انتخاب اسلاید */
+@import "base.css";
+@import "slides.css";
+
+/* هر شماره یک رادیو را انتخاب می‌کند. فلش‌ها هم به همان گزینه‌ها وصل‌اند. */
+.slide-choice { position:absolute; opacity:0; width:1px; height:1px; }
+.slide-choice:focus-visible ~ .slider { outline:2px solid teal; }
+.slider > .arrow { display:none !important; cursor:pointer; }
+.slider .number { background:#90a4ae !important; cursor:pointer; }
+.slider .track { transition:transform .35s ease !important; }
+
+/* اندازه ثابت نسخه دسکتاپ را در صفحه‌های کوچک آزاد می‌کنیم. */
+html { min-width:0; }
+@media(max-width:1130px) {
+  .content,.page,.wrapper,.layout,.primary,.featured,.secondary,.sidebar,.leagues,.banner {
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin-inline:auto!important;
+    height:auto!important;
+  }
+  .layout,.leagues,.sidebar {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+  }
+  .featured {max-width:630px!important;}
+  .sidebar > :empty {display:none!important;}
+  header,footer {overflow-x:auto;max-width:100vw;}
+  .banner img {max-width:100%;height:auto;}
+  .banner {overflow:hidden;}
+  nav > a {min-width:0!important;flex:1 1 0!important;}
+}
+@media(max-width:640px) {
+  .featured > :nth-child(-n+3) {max-width:100%!important;}
+  .sponsors img {max-width:100%;height:auto;}
+  .slider h2 {font-size:14px!important;line-height:1.6!important;}
+  .slider p {font-size:11px!important;line-height:1.6!important;}
+}
+@media(max-width:1130px) {
+  .sidebar > :last-child {display:none!important;}
+  .leagues > div {width:100%!important;max-width:380px!important;flex:auto!important;}
+  header > div {overflow-x:auto;white-space:nowrap;}
+  header a, header span {white-space:nowrap!important;flex-shrink:0!important;}
+  header > div > div {min-width:1100px;}
+  footer {padding-bottom:85px;}
+}
+@media(max-width:640px) {
+  .featured > :nth-child(2) p {display:none;}
+  .featured > :nth-child(2) h2 {max-height:65px;overflow:hidden;}
+  .slider .number {min-width:0!important;width:18px!important;}
+}
